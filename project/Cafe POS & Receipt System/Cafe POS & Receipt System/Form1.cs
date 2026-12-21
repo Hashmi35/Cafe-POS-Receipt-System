@@ -288,12 +288,17 @@ namespace Cafe_POS___Receipt_System
         private void SaveSaleToCsv(string receiptNo, int itemsCount, decimal subtotal, decimal discount, decimal total)
         {
             bool writeHeader = !File.Exists(salesFilePath) || new FileInfo(salesFilePath).Length == 0;
+            bool needsNewLine = !writeHeader && !File.ReadAllText(salesFilePath).EndsWith('\n');
 
             using (StreamWriter writer = new StreamWriter(salesFilePath, append: true))
             {
                 if (writeHeader)
                 {
                     writer.WriteLine("ReceiptNo,Date,ItemsCount,Subtotal,Discount,Total");
+                }
+                else if (needsNewLine)
+                {
+                    writer.WriteLine(); // Move onto a fresh line if the file didn't end with one
                 }
 
                 string line = string.Join(",",
