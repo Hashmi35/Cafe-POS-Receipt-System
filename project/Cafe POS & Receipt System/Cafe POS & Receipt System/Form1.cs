@@ -28,7 +28,7 @@ namespace Cafe_POS___Receipt_System
             UpdateTotals();
         }
 
-        // ---------------- SETUP & CSV LOADING ----------------
+        //SETUP & CSV LOADING
 
         private string FindCsvFolder()
         {
@@ -53,24 +53,12 @@ namespace Cafe_POS___Receipt_System
 
         private void EnsureCsvFilesExist()
         {
-            if (!File.Exists(menuFilePath) || new FileInfo(menuFilePath).Length == 0)
-            {
-                File.WriteAllLines(menuFilePath, new[]
-                {
-                    "Id,ItemName,Category,Price",
-                    "1,Iced Latte,Coffee,2.50",
-                    "2,Americano,Coffee,2.00",
-                    "3,Matcha Latte,Tea,3.00",
-                    "4,Croissant,Bakery,1.75"
-                });
-            }
-
             if (!File.Exists(salesFilePath) || new FileInfo(salesFilePath).Length == 0)
             {
                 File.WriteAllLines(salesFilePath, new[]
                 {
-                    "ReceiptNo,Date,ItemsCount,Subtotal,Discount,Total"
-                });
+            "ReceiptNo,Date,ItemsCount,Subtotal,Discount,Total"
+        });
             }
         }
 
@@ -146,7 +134,7 @@ namespace Cafe_POS___Receipt_System
             }
         }
 
-        // ---------------- CART & TOTALS LOGIC ----------------
+        //CART & TOTALS LOGIC
 
         private void btnAddToOrder_Click(object sender, EventArgs e)
         {
@@ -241,7 +229,7 @@ namespace Cafe_POS___Receipt_System
             UpdateTotals();
         }
 
-        // ---------------- CHECKOUT & SAVE SALE ----------------
+        //CHECKOUT & SAVE SALE
 
         private void btnCheckout_Click(object sender, EventArgs e)
         {
@@ -313,7 +301,7 @@ namespace Cafe_POS___Receipt_System
             }
         }
 
-        // ---------------- MENUSTRIP ITEMS ----------------
+        //MENUSTRIP ITEMS
 
         private void refreshMenuToolStripMenuItem_Click(object sender, EventArgs e)
         {
